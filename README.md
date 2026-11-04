@@ -42,3 +42,10 @@ skills/
 ## Shared Skills
 
 Team skills live in the [studio-copilot-skills](TODO) repo. You can reference them from here or copy ones you use frequently into your local `skills/` directory.
+
+## Automated WIP Report
+
+The repository can generate a private, meeting-friendly
+[DevRel Studios Bird's Eye WIP report](reports/ado-wip.md) directly from Azure DevOps.
+The report refreshes every Thursday through GitHub Actions, so it does not depend on
+Loop or OneNote access. See the [one-time setup and usage instructions](reports/README.md).
