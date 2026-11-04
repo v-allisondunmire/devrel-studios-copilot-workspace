@@ -11,6 +11,13 @@
 - **Next step:** [what's next]
 - **Notes:** [optional context] -->
 
+### .NET Conf 2026 live-session invitation reconciliation
+- **Status:** revised calendar invitations and ADO metadata verified through 2026-11-04
+- **Due:** live sessions November 10 and 11
+- **What:** Keep the live-session invitations, attendee roles, Teams links, body templates, and Episode production metadata aligned with the latest ROS and presenter changes.
+- **Next step:** Monitor responses and reconcile any additional presenter, timing, or production-format changes against both Outlook and ADO.
+- **Notes:** The first five Day 2 sessions use revised times. Episode 250564 has a new verified in-studio invitation for Daniel Roth. Day 1 Keynote Episode 250549 includes the expanded presenter and production-attendee list. Episode 250584's live session and tech check were replaced with verified Teams NDI meetings containing server-side attendees, native HTML bodies, response tracking, and unique Teams links.
+
 ### .NET Conf 2026 tech-check follow-up
 - **Status:** all 25 invitations sent and verified on 2026-10-30; awaiting responses and conflict resolution
 - **Due:** tech checks November 6 and 9; live sessions November 10 and 11

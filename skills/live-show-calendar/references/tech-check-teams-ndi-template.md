@@ -17,9 +17,10 @@
 ## HTML body
 
 ```html
-<p><strong>***** This email is generated from a service account that is not regularly monitored. For rescheduling or questions, please email <a href="mailto:v-adunmire@microsoft.com">v-adunmire@microsoft.com</a> *****</strong></p>
+<div style="font-family:Aptos,sans-serif;font-size:11pt;color:#000000;line-height:1.2;">
+<p style="margin:0 0 16px 0;font-size:10pt;">For rescheduling or questions, please email <a href="mailto:drstudios@microsoft.com">drstudios@microsoft.com</a>.</p>
 
-<p><strong>IMPORTANT INFORMATION - PLEASE READ THOROUGHLY:</strong></p>
+<p style="margin:0;"><strong>IMPORTANT INFORMATION - PLEASE READ THOROUGHLY:</strong></p>
 
 <p>Review the Speaker Readiness guide and setup instructions below, and come prepared with your demo, slides, or presentation (if applicable).</p>
 
@@ -32,8 +33,8 @@
   <li>Answer any questions you have about your session.</li>
 </ul>
 
-<p><strong>Details:</strong></p>
-<table>
+<p style="margin:18px 0 0 0;color:#2f5597;font-size:14pt;">Details:</p>
+<table role="presentation" border="1" cellpadding="4" cellspacing="0" style="margin-top:0;border-collapse:collapse;border:1px solid #000000;width:804px;max-width:100%;font-family:Aptos,sans-serif;">
   <tr><td><strong>Event</strong></td><td>{{Event Name}}</td></tr>
   <tr><td><strong>Session title</strong></td><td>{{Session Name}}</td></tr>
   <tr><td><strong>Presenter(s)</strong></td><td>{{Presenter(s)}}</td></tr>
@@ -49,7 +50,7 @@
   <li>Need access? <strong>CoreIdentity Entitlements for ADO access:</strong> <a href="https://coreidentity.microsoft.com/manage/Entitlement/entitlement/studiosadopr-gyl1">Studios ADO Entitlement</a></li>
 </ul>
 
-<p><strong>Setup instructions:</strong></p>
+<p style="margin:18px 0 0 0;color:#2f5597;font-size:14pt;">Setup instructions:</p>
 <ul>
   <li>Set your screen resolution to 1920x1080.</li>
   <li>Set your scale to 125%: System &gt; Display &gt; Scale &amp; layout.</li>
@@ -65,7 +66,7 @@
   <li>If you are not a Microsoft employee, please sign the <a href="https://aka.ms/releaseforms">release form</a>.</li>
 </ul>
 
-<p><strong>Video &amp; Audio</strong></p>
+<p style="margin:18px 0 0 0;color:#2f5597;font-size:14pt;">Video &amp; Audio</p>
 
 <p><strong>Set up:</strong></p>
 <ul>
@@ -96,6 +97,7 @@
   <li>Avoid empty rooms or rooms with high ceilings that can cause an echo, and avoid high-traffic areas.</li>
   <li>If using a mobile device, use something to stabilize it.</li>
 </ul>
+</div>
 ```
 
 ## Placeholder rules

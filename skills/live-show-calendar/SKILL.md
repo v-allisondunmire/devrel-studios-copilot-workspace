@@ -185,6 +185,14 @@ the event's generated `onlineMeeting.joinUrl`, then set both `location.displayNa
 an initial invitation followed by a location update to all attendees. Verify that the Location URL
 and `onlineMeeting.joinUrl` match exactly.
 
+Create Teams invitations as meetings in Microsoft Graph with the complete attendee list,
+`responseRequested: true`, and the native HTML body in the initial event payload. Do not create an
+attendee-free online appointment and then add recipients or paste HTML through Outlook COM:
+Outlook can leave the item as `MeetingStatus = 0`, never send invitations, and flatten the body to
+plain text. After creation, verify both the Graph attendee collection and Outlook
+`MeetingStatus = 1`; also verify Graph reports `body.contentType: html` and the rendered body still
+contains the expected inline styles and table markup.
+
 For a Hybrid tech check, create an Outlook online meeting with `isOnlineMeeting: true` and
 `onlineMeetingProvider: teamsForBusiness`, but preserve the combined Room 1332 and Teams NDI text
 from the Hybrid tech-check template in the Location field. The generated Teams join information
