@@ -4,6 +4,13 @@
 
 ## Active
 
+### .NET Conf 2026 production call sheets
+- **Status:** four Word call sheets created and refined through 2026-11-05; ready for final production review
+- **Due:** tech checks November 6 and 9; livestreams November 10 and 11
+- **What:** Separate sheets for Friday tech checks, Monday tech checks/keynote rehearsal, and both event days, saved in the event's Call Sheets folder.
+- **Next step:** Recheck current ROS and invitations for late changes before distributing; preserve date-specific calls and confirmed overlaps.
+- **Notes:** Presenter rows include ROS day/session codes and no phone column. Presenter and schedule tables omit stage locations and direct readers to the current ROS. All sheets use alternating shading and side-by-side approved maps. No official lunch break; tech-check catering is none and event-day catering remains TBD. No invitations or ADO items were changed by the call-sheet workflow.
+
 <!-- ### Project Name
 - **Status:** in progress
 - **Due:** [date or "ongoing"]
@@ -19,11 +26,11 @@
 - **Notes:** The first five Day 2 sessions use revised times. Episode 250564 has a new verified in-studio invitation for Daniel Roth. Day 1 Keynote Episode 250549 includes the expanded presenter and production-attendee list. Episode 250584's live session and tech check were replaced with verified Teams NDI meetings containing server-side attendees, native HTML bodies, response tracking, and unique Teams links.
 
 ### .NET Conf 2026 tech-check follow-up
-- **Status:** all 25 invitations sent and verified on 2026-10-30; awaiting responses and conflict resolution
+- **Status:** invitation batch sent and verified on 2026-10-30; later calendar reads informed the production call sheets
 - **Due:** tech checks November 6 and 9; live sessions November 10 and 11
-- **What:** 13 Friday and 12 Monday appointments cover 31 live sessions, combining repeat presenters; Scott Hanselman is covered during keynote rehearsal instead.
-- **Next step:** Coordinate flagged availability/travel conflicts, confirm provisional day assignments, and reconcile the rehearsal holds with the requested 2 PM Monday start. Correct the Data Exposed appointments from Stage A to Stage C; they do not block these checks.
-- **Notes:** All checks are 15 minutes, Pacific Time, with lunch 12:30-1 PM. Required: presenters, Matt Scholz, Cameron Tomisser, Allison Dunmire; Chris Sfanos optional. Three Teams checks also include Sara Finkelstein and drstudios1. Every body states attendance is mandatory and directs conflicts immediately to drstudios@microsoft.com. Saved-event data and generated Teams links verified; visual Outlook spot-check blocked by browser sign-in. Existing holds, live-session invites, and ADO items were not changed.
+- **What:** Combined repeat-presenter tech checks and a Monday keynote rehearsal; use current invitations rather than the original batch's day assignments/counts.
+- **Next step:** Monitor responses and availability conflicts, then reconcile any new changes with the current call sheets and ROS.
+- **Notes:** Call-sheet source reads showed Monday rehearsal at 2-4 PM, with an approved concurrent tech check. There is no official lunch break. Those reads were not a fresh calendar reconciliation at session wrap-up; recheck current invitations before production.
 
 ### Weekly WIP tracker automation
 - **Status:** paused — blocked on Microsoft Scout sign-in
@@ -35,6 +42,12 @@
 ## On Hold
 
 ## Recently Completed
+
+### Reusable production call-sheet skill
+- **Completed:** 2026-11-05
+- **What:** Added [production-call-sheets](../.github/skills/production-call-sheets/SKILL.md) for recordings, tech checks, rehearsals, and event days, including an ADO Episode-ID starting prompt.
+- **Result:** Shared layout, source-reconciliation rules, safe formatting helper, and synthetic regression tests. Word validation passed for recording/event fixtures and private copies of the rehearsal/livestream sheets; original production documents were not changed by skill testing.
+- **Usage:** Start with an Episode ID or production sources; the workflow checks invitations and approved references, then asks only for missing or conflicting information. Contacts, maps, and finished call sheets stay outside the skill.
 
 ### .NET Conf 2026 Day 2 calendar placeholders
 - **Completed:** 2026-10-28

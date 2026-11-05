@@ -18,6 +18,21 @@ Reusable prompts and workflows for common tasks. Skills come in two formats:
 
 Just describe your task (e.g. "proofread this transcript"). Copilot auto-loads the skill from its `SKILL.md` when the request matches the skill's `description`.
 
+## Production Call Sheets
+
+The workspace-discoverable [production-call-sheets skill](../.github/skills/production-call-sheets/SKILL.md)
+creates and updates recording, tech-check, rehearsal, and event/livestream call
+sheets. It includes a shared Word layout, source-reconciliation rules, alternating
+row shading, side-by-side maps, and a tested formatting helper.
+
+Try: **"Create call sheets using this ROS, these invitations, and this example."**
+For recordings: **"Create a recording call sheet using this brief and the crew
+and presenter invites."** You can also ask to make a set consistent with your
+edited reference sheet.
+
+Event-specific contacts, schedules, and maps stay outside the skill. See the
+skill for required inputs, formatting commands, and validation steps.
+
 ## How to Create a Single-File Skill
 
 Create a new `.md` file in this directory with:

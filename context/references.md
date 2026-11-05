@@ -1,6 +1,7 @@
 # References
 
 ## Team Resources
+- [Production call-sheet skill](../.github/skills/production-call-sheets/SKILL.md) — recordings, events, tech checks, rehearsals, and ADO Episode-ID requests; includes the [shared layout](../.github/skills/production-call-sheets/references/layout.md) and tested Word-formatting helper.
 - [DevRel Studios Wiki](https://devrel@dev.azure.com/devrel/Studios/_git/Studios.wiki) — full studio documentation (ADO Git wiki)
 - [Copilot Workspace Template](https://github.com/microsoft/DevRelStudiosTeamAI) — this repo
 - Team skills repo — TBD (will live under manager's GitHub)
