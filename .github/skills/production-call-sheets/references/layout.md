@@ -20,6 +20,10 @@ changes by production; do not hard-code a crew roster or a show calendar.
 - Header: `14547A`, bold white text. Repeat headers on subsequent pages.
 - First data row: `FFFFFF`; second: `F0F5F8`; alternate for every subsequent row.
   Restart the pattern after each header. Do not shade maps as a roster table.
+- Use the native Word table style in [table-banding.xml](table-banding.xml),
+  with Header Row and Banded Rows enabled and a one-row band size. Remove direct
+  table/row/cell shading and stale conditional-row flags so adding or deleting
+  rows automatically recalculates the stripes; never paint individual rows.
 - Thin gray `CBD5DF` borders. Small uniform cell padding.
 - Rows cannot break across pages. Allow natural table pagination.
 - Preserve hyperlinks, emphasis, values, names, time-zone labels, and annotation

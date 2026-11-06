@@ -16,7 +16,7 @@ function Assert($Condition, $Message) {
 }
 
 function Cell($Text) {
-    '<w:tc><w:tcPr/><w:p><w:r><w:t>' + [Security.SecurityElement]::Escape($Text) + '</w:t></w:r></w:p></w:tc>'
+    '<w:tc><w:tcPr><w:shd w:val="clear" w:fill="FFFF00"/><w:cnfStyle w:val="000000100000"/></w:tcPr><w:p><w:r><w:t>' + [Security.SecurityElement]::Escape($Text) + '</w:t></w:r></w:p></w:tc>'
 }
 
 function Table($Headers, $Rows) {
@@ -114,10 +114,10 @@ function Fixture($Name, [switch]$Recording, [switch]$Stage, [switch]$MissingNote
     return $path
 }
 
-function Read-Xml($Path) {
+function Read-Xml($Path, $Part = 'word/document.xml') {
     $zip = [IO.Compression.ZipFile]::OpenRead($Path)
     try {
-        $reader = [IO.StreamReader]::new($zip.GetEntry('word/document.xml').Open())
+        $reader = [IO.StreamReader]::new($zip.GetEntry($Part).Open())
         try { return [xml]$reader.ReadToEnd() } finally { $reader.Dispose() }
     } finally { $zip.Dispose() }
 }
@@ -135,6 +135,15 @@ function Expect-Failure($Action, $MessagePattern) {
         Assert ($_.Exception.Message -match $MessagePattern) "Unexpected error: $($_.Exception.Message)"
     }
     Assert $failed 'Expected an explicit failure'
+}
+
+function Assert-WordBanding($Table) {
+    for ($i=1; $i -le $Table.Rows.Count; $i++) {
+        $expected = if ($i -eq 1) { 8016916 } elseif ($i % 2 -eq 1) { 16315888 } else { 16777215 }
+        foreach ($cell in $Table.Rows.Item($i).Cells) {
+            Assert ($cell.Shading.BackgroundPatternColor -eq $expected) "Word rendered the wrong color at row $i"
+        }
+    }
 }
 
 try {
@@ -156,12 +165,20 @@ try {
         $after = ($xml.SelectNodes('//w:t', $ns) | ForEach-Object InnerText) -join '|'
         Assert ($before -ceq $after) 'Formatting must preserve every text node'
         $table = $xml.SelectSingleNode('//w:body/w:tbl', $ns)
+        $styles = Read-Xml $result.Path 'word/styles.xml'
+        $style = $styles.SelectSingleNode('//w:style[@w:styleId="ProductionCallSheetBanding"]', $ns)
+        Assert ($null -ne $style) 'Native automatic-banding style must exist'
+        foreach ($condition in @(@('band1Horz', 'FFFFFF'), @('band2Horz', 'F0F5F8'), @('firstRow', '14547A'))) {
+            $fill = $style.SelectSingleNode("w:tblStylePr[@w:type='$($condition[0])']/w:tcPr/w:shd", $ns)
+            Assert ($fill.GetAttribute('fill', $w) -eq $condition[1]) "Wrong style fill for $($condition[0])"
+        }
+        foreach ($dataTable in $xml.SelectNodes('//w:body/w:tbl[not(.//w:drawing)]', $ns)) {
+            Assert ($dataTable.SelectSingleNode('w:tblPr/w:tblStyle', $ns).GetAttribute('val', $w) -eq 'ProductionCallSheetBanding') 'Every data table must use automatic banding'
+            Assert ($dataTable.SelectSingleNode('w:tblPr/w:tblLook', $ns).GetAttribute('noHBand', $w) -eq '0') 'Horizontal bands must be enabled'
+            Assert ($dataTable.SelectNodes('.//w:shd | .//w:cnfStyle', $ns).Count -eq 0) 'Direct fills and stale row conditions must not mask automatic banding'
+        }
         $rows = @($table.SelectNodes('w:tr', $ns))
         for ($i=0; $i -lt $rows.Count; $i++) {
-            $expected = if ($i -eq 0) { '14547A' } elseif ($i % 2 -eq 0) { 'F0F5F8' } else { 'FFFFFF' }
-            foreach ($cell in $rows[$i].SelectNodes('w:tc', $ns)) {
-                Assert ($cell.SelectSingleNode('w:tcPr/w:shd', $ns).GetAttribute('fill', $w) -eq $expected) "Wrong fill at row $i"
-            }
             Assert ($null -ne $rows[$i].SelectSingleNode('w:trPr/w:cantSplit', $ns)) 'Rows must not split'
         }
         Assert ($null -ne $rows[0].SelectSingleNode('w:trPr/w:tblHeader', $ns)) 'Header must repeat'
@@ -174,7 +191,7 @@ try {
     }
     Assert ((Get-FileHash -LiteralPath $event).Hash -eq $eventHash) 'Event source must remain unchanged'
     Assert ((Get-FileHash -LiteralPath $recording).Hash -eq $recordingHash) 'Recording source must remain unchanged'
-    Write-Output 'PASS: event and recording formatting, six-row banding, source preservation, headers, margins, and widths'
+    Write-Output 'PASS: event and recording formatting, automatic banding, stale-fill removal, source preservation, headers, margins, and widths'
 
     $eventResult = $results | Where-Object { $_.Path -like '*event.docx' }
     $xml = Read-Xml $eventResult.Path
@@ -189,7 +206,60 @@ try {
     $again = & $formatter -Path $eventResult.Path -OutputDirectory $againFolder
     $files.Add($again.Path)
     Assert ((Read-Xml $again.Path).OuterXml -ceq $xml.OuterXml) 'Repeated formatting must be idempotent'
+    Assert ((Read-Xml $again.Path 'word/styles.xml').OuterXml -ceq (Read-Xml $eventResult.Path 'word/styles.xml').OuterXml) 'Repeated formatting must not duplicate the style'
     Write-Output 'PASS: formatting is idempotent'
+
+    $bandOnly = & $formatter -Path $event -OutputDirectory (Output-Folder 'banding-only') -BandingOnly
+    $files.Add($bandOnly.Path)
+    $bandXml = Read-Xml $bandOnly.Path
+    $originalXml = Read-Xml $event
+    Assert ($bandXml.SelectSingleNode('//w:sectPr', $ns).OuterXml -ceq $originalXml.SelectSingleNode('//w:sectPr', $ns).OuterXml) 'Banding-only mode must preserve page settings'
+    Assert ($bandXml.SelectNodes('//w:rPr | //w:tblGrid | //w:tcW', $ns).Count -eq 0) 'Banding-only mode must not reformat text or widths'
+    Assert ($bandXml.SelectSingleNode('//w:body/w:tbl[last()]', $ns).OuterXml -ceq $originalXml.SelectSingleNode('//w:body/w:tbl[last()]', $ns).OuterXml) 'Banding-only mode must leave the entire map table untouched'
+    Write-Output 'PASS: banding-only repair preserves page settings, fonts, widths, and maps'
+
+    if ($ValidateWithWord) {
+        $editingPath = Join-Path $root 'editing.docx'
+        $files.Add($editingPath)
+        Copy-Item -LiteralPath ($results | Where-Object { $_.Path -like '*recording.docx' }).Path -Destination $editingPath
+        $word = New-Object -ComObject Word.Application
+        $wordOwned = $false
+        $editingDoc = $null
+        try {
+            if ($word.Documents.Count) { throw 'Word returned an instance with open documents.' }
+            $wordOwned = $true
+            $word.Visible = $false
+            $word.DisplayAlerts = 0
+            $editingDoc = $word.Documents.Open($editingPath, $false, $false)
+            Assert-WordBanding $editingDoc.Tables.Item(1)
+            $null = $editingDoc.Tables.Item(1).Rows.Add($editingDoc.Tables.Item(1).Rows.Item(3))
+            Assert-WordBanding $editingDoc.Tables.Item(1)
+            $editingDoc.Save()
+            $editingDoc.Close(0)
+            $null = [Runtime.InteropServices.Marshal]::FinalReleaseComObject($editingDoc)
+            $editingDoc = $word.Documents.Open($editingPath, $false, $false)
+            Assert-WordBanding $editingDoc.Tables.Item(1)
+            $editingDoc.Tables.Item(1).Rows.Item(3).Delete()
+            Assert-WordBanding $editingDoc.Tables.Item(1)
+            $null = $editingDoc.Tables.Item(1).Rows.Add($editingDoc.Tables.Item(1).Rows.Item(2))
+            Assert-WordBanding $editingDoc.Tables.Item(1)
+            $editingDoc.Tables.Item(1).Rows.Item(2).Delete()
+            Assert-WordBanding $editingDoc.Tables.Item(1)
+            $editingDoc.Save()
+            $editingDoc.Close(0)
+            $null = [Runtime.InteropServices.Marshal]::FinalReleaseComObject($editingDoc)
+            $editingDoc = $word.Documents.Open($editingPath, $false, $false)
+            Assert-WordBanding $editingDoc.Tables.Item(1)
+        } finally {
+            if ($editingDoc) {
+                $editingDoc.Close(0)
+                $null = [Runtime.InteropServices.Marshal]::FinalReleaseComObject($editingDoc)
+            }
+            if ($wordOwned) { $word.Quit() }
+            $null = [Runtime.InteropServices.Marshal]::FinalReleaseComObject($word)
+        }
+        Write-Output 'PASS: Word recalculates every cell after middle/first data-row insertion, deletion, saving, and reopening'
+    }
 
     Expect-Failure { & $formatter -Path $event -OutputDirectory $output } 'Refusing to overwrite'
     Write-Output 'PASS: existing output cannot be overwritten'

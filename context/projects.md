@@ -5,6 +5,7 @@
 ## Active
 
 ### .NET Conf 2026 production call sheets
+- **Latest update (2026-11-06):** November 9 tech checks/keynote rehearsal sheet now uses automatic Word row banding. Insertion behavior verified in all five data tables; text, page layout, row positions, and maps preserved. Other existing sheets were not changed by this repair.
 - **Status:** four Word call sheets created and refined through 2026-11-05; ready for final production review
 - **Due:** tech checks November 6 and 9; livestreams November 10 and 11
 - **What:** Separate sheets for Friday tech checks, Monday tech checks/keynote rehearsal, and both event days, saved in the event's Call Sheets folder.
@@ -44,6 +45,7 @@
 ## Recently Completed
 
 ### Reusable production call-sheet skill
+- **Latest update (2026-11-06):** Native table-style banding now adjusts after row insertions/deletions. Added a shading-only repair mode that preserves user layout; Word regression tests verify insertion, deletion, saving, and reopening.
 - **Completed:** 2026-11-05
 - **What:** Added [production-call-sheets](../.github/skills/production-call-sheets/SKILL.md) for recordings, tech checks, rehearsals, and event days, including an ADO Episode-ID starting prompt.
 - **Result:** Shared layout, source-reconciliation rules, safe formatting helper, and synthetic regression tests. Word validation passed for recording/event fixtures and private copies of the rehearsal/livestream sheets; original production documents were not changed by skill testing.

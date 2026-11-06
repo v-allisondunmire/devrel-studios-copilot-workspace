@@ -2,12 +2,29 @@
 param(
     [Parameter(Mandatory)][string[]]$Path,
     [Parameter(Mandatory)][string]$OutputDirectory,
-    [switch]$ValidateWithWord
+    [switch]$ValidateWithWord,
+    [switch]$BandingOnly
 )
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $w = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+$bandingStyle = [xml](Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\references\table-banding.xml') -Raw)
+
+function Read-Part($Zip, $Name) {
+    $entry = $Zip.GetEntry($Name)
+    if (-not $entry) { return $null }
+    $reader = [IO.StreamReader]::new($entry.Open())
+    try { return [xml]$reader.ReadToEnd() } finally { $reader.Dispose() }
+}
+
+function Write-Part($Zip, $Name, $Xml) {
+    $entry = $Zip.GetEntry($Name)
+    if ($entry) { $entry.Delete() }
+    $entry = $Zip.CreateEntry($Name)
+    $writer = [IO.StreamWriter]::new($entry.Open(), [Text.UTF8Encoding]::new($false))
+    try { $writer.Write($Xml.OuterXml) } finally { $writer.Dispose() }
+}
 
 function Get-Text($Node, $Namespaces) {
     ($Node.SelectNodes('.//w:t', $Namespaces) | ForEach-Object InnerText) -join ''
@@ -129,8 +146,20 @@ function Format-MapTable($Table, $Namespaces) {
     return $pictures.Count
 }
 
+function Set-TableBanding($Table, $Namespaces) {
+    $properties = Get-Properties $Table 'tblPr' $Namespaces
+    $style = Set-Child $properties 'tblStyle' @{val='ProductionCallSheetBanding'} $Namespaces
+    $null = $properties.PrependChild($style)
+    $null = Set-Child $properties 'tblLook' @{val='0420'; firstRow='1'; lastRow='0'; firstColumn='0'; lastColumn='0'; noHBand='0'; noVBand='1'} $Namespaces
+    $null = Set-Child $properties 'tblStyleRowBandSize' @{val=1} $Namespaces
+    foreach ($override in @($Table.SelectNodes('.//w:cnfStyle | w:tblPr/w:shd | w:tr/w:trPr/w:shd | w:tr/w:tc/w:tcPr/w:shd', $Namespaces))) {
+        $null = $override.ParentNode.RemoveChild($override)
+    }
+}
+
 function Format-Table($Table, $Widths, $Namespaces) {
     $xml = $Table.OwnerDocument
+    Set-TableBanding $Table $Namespaces
     $properties = Get-Properties $Table 'tblPr' $Namespaces
     $null = Set-Child $properties 'tblW' @{w=10800; type='dxa'} $Namespaces
     $null = Set-Child $properties 'tblLayout' @{type='fixed'} $Namespaces
@@ -161,12 +190,10 @@ function Format-Table($Table, $Widths, $Namespaces) {
         if ($i -eq 0) { $null = Set-Child $rowProperties 'tblHeader' @{} $Namespaces }
         $cells = @($rows[$i].SelectNodes('w:tc', $Namespaces))
         if ($cells.Count -ne $Widths.Count) { throw 'Merged or inconsistent data-table cells require preparation before formatting.' }
-        $fill = if ($i -eq 0) { '14547A' } elseif ($i % 2 -eq 0) { 'F0F5F8' } else { 'FFFFFF' }
         for ($c=0; $c -lt $cells.Count; $c++) {
             $cellProperties = Get-Properties $cells[$c] 'tcPr' $Namespaces
             $null = Set-Child $cellProperties 'tcW' @{w=$Widths[$c]; type='dxa'} $Namespaces
             $null = Set-Child $cellProperties 'vAlign' @{val='top'} $Namespaces
-            $null = Set-Child $cellProperties 'shd' @{val='clear'; color='auto'; fill=$fill} $Namespaces
             Set-Font $cells[$c] 16 $Namespaces -Header:($i -eq 0)
         }
     }
@@ -214,7 +241,7 @@ try {
         foreach ($table in $body.SelectNodes('w:tbl', $ns)) {
             if ($table.SelectNodes('.//*[local-name()="blip"]').Count) {
                 if ($mapCount) { throw 'Combine maps into one side-by-side table.' }
-                $mapCount = Format-MapTable $table $ns
+                $mapCount = if ($BandingOnly) { $table.SelectNodes('.//*[local-name()="blip"]').Count } else { Format-MapTable $table $ns }
                 continue
             }
             $headerRow = $table.SelectSingleNode('w:tr', $ns)
@@ -232,68 +259,100 @@ try {
                 throw 'Presenter phone columns are not part of the call-sheet layout.'
             }
             $widths = @(Get-Profile $headers)
-            Format-Table $table $widths $ns
+            if ($BandingOnly) { Set-TableBanding $table $ns } else { Format-Table $table $widths $ns }
             $tableCount++
         }
         if (-not $tableCount) { throw 'No supported call-sheet tables found.' }
-        $subtitleNext = $false
-        $mapHeadingFound = $false
-        foreach ($paragraph in $body.SelectNodes('w:p', $ns)) {
-            $text = (Get-Text $paragraph $ns).Trim()
-            $properties = Get-Properties $paragraph 'pPr' $ns
-            if ($text -match '\|\s*CALL SHEET$') {
-                Set-Font $paragraph 24 $ns
-                $null = Set-Child $properties 'keepNext' @{} $ns
-                foreach ($run in $paragraph.SelectNodes('w:r', $ns)) {
-                    $rp = Get-Properties $run 'rPr' $ns
-                    $null = Set-Child $rp 'b' @{} $ns
-                    $null = Set-Child $rp 'color' @{val='14547A'} $ns
+        if (-not $BandingOnly) {
+            $subtitleNext = $false
+            $mapHeadingFound = $false
+            foreach ($paragraph in $body.SelectNodes('w:p', $ns)) {
+                $text = (Get-Text $paragraph $ns).Trim()
+                $properties = Get-Properties $paragraph 'pPr' $ns
+                if ($text -match '\|\s*CALL SHEET$') {
+                    Set-Font $paragraph 24 $ns
+                    $null = Set-Child $properties 'keepNext' @{} $ns
+                    foreach ($run in $paragraph.SelectNodes('w:r', $ns)) {
+                        $rp = Get-Properties $run 'rPr' $ns
+                        $null = Set-Child $rp 'b' @{} $ns
+                        $null = Set-Child $rp 'color' @{val='14547A'} $ns
+                    }
+                    $subtitleNext = $true
+                    continue
                 }
-                $subtitleNext = $true
-                continue
-            }
-            if ($subtitleNext -and $text) {
-                Set-Font $paragraph 20 $ns
-                foreach ($run in $paragraph.SelectNodes('w:r', $ns)) {
-                    $rp = Get-Properties $run 'rPr' $ns
-                    $null = Set-Child $rp 'b' @{} $ns
+                if ($subtitleNext -and $text) {
+                    Set-Font $paragraph 20 $ns
+                    foreach ($run in $paragraph.SelectNodes('w:r', $ns)) {
+                        $rp = Get-Properties $run 'rPr' $ns
+                        $null = Set-Child $rp 'b' @{} $ns
+                    }
+                    $subtitleNext = $false
                 }
-                $subtitleNext = $false
-            }
-            if ($text -match '^(PRODUCTION CREW / CONTENT|HOSTS|HOST / REHEARSAL SUPPORT|PRESENTERS|SCHEDULE.*|PRODUCTION NOTES|BUILDING (&|AND) PARKING MAPS)$') {
-                $null = Set-Child $properties 'keepNext' @{} $ns
-                Set-Font $paragraph 24 $ns
-                foreach ($run in $paragraph.SelectNodes('w:r', $ns)) {
-                    $rp = Get-Properties $run 'rPr' $ns
-                    $null = Set-Child $rp 'b' @{} $ns
-                    $null = Set-Child $rp 'color' @{val='14547A'} $ns
-                }
-                if ($text -match '^BUILDING') {
-                    $mapHeadingFound = $true
-                    $next = $paragraph.NextSibling
-                    while ($next -and $next.LocalName -eq 'p') {
-                        $pp = Get-Properties $next 'pPr' $ns
-                        $null = Set-Child $pp 'keepNext' @{} $ns
-                        $next = $next.NextSibling
+                if ($text -match '^(PRODUCTION CREW / CONTENT|HOSTS|HOST / REHEARSAL SUPPORT|PRESENTERS|SCHEDULE.*|PRODUCTION NOTES|BUILDING (&|AND) PARKING MAPS)$') {
+                    $null = Set-Child $properties 'keepNext' @{} $ns
+                    Set-Font $paragraph 24 $ns
+                    foreach ($run in $paragraph.SelectNodes('w:r', $ns)) {
+                        $rp = Get-Properties $run 'rPr' $ns
+                        $null = Set-Child $rp 'b' @{} $ns
+                        $null = Set-Child $rp 'color' @{val='14547A'} $ns
+                    }
+                    if ($text -match '^BUILDING') {
+                        $mapHeadingFound = $true
+                        $next = $paragraph.NextSibling
+                        while ($next -and $next.LocalName -eq 'p') {
+                            $pp = Get-Properties $next 'pPr' $ns
+                            $null = Set-Child $pp 'keepNext' @{} $ns
+                            $next = $next.NextSibling
+                        }
                     }
                 }
             }
+            if ($mapCount -and -not $mapHeadingFound) { throw 'Add the building/parking map heading before its table.' }
+            $section = $body.SelectSingleNode('w:sectPr', $ns)
+            if (-not $section) { throw 'Missing page section properties.' }
+            $null = Set-Child $section 'pgSz' @{w=12240; h=15840} $ns
+            $null = Set-Child $section 'pgMar' @{top=720; right=720; bottom=720; left=720; header=280; footer=280; gutter=0} $ns
         }
-        if ($mapCount -and -not $mapHeadingFound) { throw 'Add the building/parking map heading before its table.' }
-        $section = $body.SelectSingleNode('w:sectPr', $ns)
-        if (-not $section) { throw 'Missing page section properties.' }
-        $null = Set-Child $section 'pgSz' @{w=12240; h=15840} $ns
-        $null = Set-Child $section 'pgMar' @{top=720; right=720; bottom=720; left=720; header=280; footer=280; gutter=0} $ns
         if ((Get-Text $body $ns) -cne $originalText) { throw 'Formatting unexpectedly changed document text.' }
         $stage = Join-Path $output ('.callsheet-' + [guid]::NewGuid().ToString('N') + '.docx')
         $temporary.Add($stage)
         Copy-Item -LiteralPath $source -Destination $stage
         $zip = [IO.Compression.ZipFile]::Open($stage, [IO.Compression.ZipArchiveMode]::Update)
         try {
-            $zip.GetEntry('word/document.xml').Delete()
-            $entry = $zip.CreateEntry('word/document.xml')
-            $writer = [IO.StreamWriter]::new($entry.Open(), [Text.UTF8Encoding]::new($false))
-            try { $writer.Write($xml.OuterXml) } finally { $writer.Dispose() }
+            $styles = Read-Part $zip 'word/styles.xml'
+            if (-not $styles) { $styles = [xml]('<w:styles xmlns:w="' + $w + '"/>') }
+            foreach ($old in @($styles.DocumentElement.ChildNodes | Where-Object { $_.LocalName -eq 'style' -and $_.GetAttribute('styleId', $w) -eq 'ProductionCallSheetBanding' })) {
+                $null = $styles.DocumentElement.RemoveChild($old)
+            }
+            $null = $styles.DocumentElement.AppendChild($styles.ImportNode($bandingStyle.DocumentElement, $true))
+            $relationships = Read-Part $zip 'word/_rels/document.xml.rels'
+            $relationshipNamespace = 'http://schemas.openxmlformats.org/package/2006/relationships'
+            if (-not $relationships) { $relationships = [xml]('<Relationships xmlns="' + $relationshipNamespace + '"/>') }
+            $styleType = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles'
+            $styleRelationship = @($relationships.DocumentElement.ChildNodes | Where-Object { $_.GetAttribute('Type') -eq $styleType })
+            if ($styleRelationship.Count) {
+                if ($styleRelationship.Count -ne 1 -or $styleRelationship[0].GetAttribute('Target') -notin @('styles.xml', '/word/styles.xml') -or $styleRelationship[0].GetAttribute('TargetMode') -eq 'External') {
+                    throw 'Unsupported styles relationship; expected the internal word/styles.xml part.'
+                }
+            } else {
+                $relationship = $relationships.CreateElement('Relationship', $relationshipNamespace)
+                $relationship.SetAttribute('Id', ('rId' + [guid]::NewGuid().ToString('N')))
+                $relationship.SetAttribute('Type', $styleType)
+                $relationship.SetAttribute('Target', 'styles.xml')
+                $null = $relationships.DocumentElement.AppendChild($relationship)
+            }
+            $types = Read-Part $zip '[Content_Types].xml'
+            if (-not $types) { throw 'Missing package content types.' }
+            if (-not @($types.DocumentElement.ChildNodes | Where-Object { $_.GetAttribute('PartName') -eq '/word/styles.xml' }).Count) {
+                $type = $types.CreateElement('Override', $types.DocumentElement.NamespaceURI)
+                $type.SetAttribute('PartName', '/word/styles.xml')
+                $type.SetAttribute('ContentType', 'application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml')
+                $null = $types.DocumentElement.AppendChild($type)
+            }
+            Write-Part $zip 'word/document.xml' $xml
+            Write-Part $zip 'word/styles.xml' $styles
+            Write-Part $zip 'word/_rels/document.xml.rels' $relationships
+            Write-Part $zip '[Content_Types].xml' $types
         } finally { $zip.Dispose() }
         $records.Add([pscustomobject]@{
             Source=$source; SourceHash=$sourceHash; Staged=$stage

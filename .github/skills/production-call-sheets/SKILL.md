@@ -166,8 +166,10 @@ When a user edits one sheet and asks for consistency:
 - Confirm ambiguous behavioral changes rather than copying all values.
 - Apply only approved shared changes. Preserve source-specific calls, recording
   roles, presenter roles, day/code associations, and necessary exception notes.
-- Reapply the white/light-blue banding to **all data rows**, not just the first
-  two. Keep navy headers and leave the borderless map table unshaded.
+- Use Word's automatic table-style banding for **all data rows**, not painted
+  cell fills: inserting or deleting rows must recalculate the white/light-blue
+  pattern. Remove direct shading and stale conditional-row overrides that mask
+  the style. Keep navy headers and leave the borderless map table unshaded.
 - Save to staged copies. Check source hashes/versions before replacing existing
   sheets; if a file is open/locked or changes during work, ask the user to save
   and close it. Never kill their Word process or discard unsaved changes.
@@ -191,6 +193,10 @@ Word pagination and rendered map placement remain unverified. If Word is
 unavailable, use another approved document renderer or ask for a manual review;
 do not claim a visual/layout pass from XML checks alone.
 
+For a shading-only repair to a user-edited sheet, add `-BandingOnly` to preserve
+its existing widths, typography, spacing, page settings, and maps. The output
+still goes to a new file; verify the source version before replacing an original.
+
 Before delivery, verify:
 
 - All required dates, blocks, presenters, crew, and repeat calls are present.
@@ -200,6 +206,8 @@ Before delivery, verify:
   contacts leaked into another production.
 - Presenter phone columns and presenter/schedule stage columns are absent.
 - Shared tables use the same typography, widths, headers, and alternating fills.
+- On a disposable copy, insert and delete a data row and verify that Word
+  recalculates the colors of the following rows without rerunning the formatter.
 - No lunch break or catering arrangement was invented.
 - Tables repeat headers; rows do not split; no blank/orphaned heading pages.
 - Maps retain their captions/annotations and aspect ratios, share one page and
