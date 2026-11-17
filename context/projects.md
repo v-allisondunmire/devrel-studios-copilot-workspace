@@ -34,11 +34,12 @@
 - **Notes:** Call-sheet source reads showed Monday rehearsal at 2-4 PM, with an approved concurrent tech check. There is no official lunch break. Those reads were not a fresh calendar reconciliation at session wrap-up; recheck current invitations before production.
 
 ### Weekly WIP tracker automation
-- **Status:** paused — blocked on Microsoft Scout sign-in
+- **Latest update (2026-11-16):** Created the private **DevRel Studios WIP Tracker** Microsoft List, imported and verified 16 active ADO projects, configured four public views, and created two validated shared ADO queries. The Power Automate draft now has a daily 6:00 AM Pacific trigger and the active-project query connected through Microsoft Entra ID in the approved Default Environment.
+- **Status:** in progress — tracker foundation complete; synchronization flow under construction
 - **Due:** ongoing
-- **What:** Replace or supplement the recurring OneNote WIP table with a Microsoft List synchronized from top-level Studios ADO projects and categorized `drstudios@microsoft.com` recordings.
-- **Next step:** Sign in to Scout, then prototype the Microsoft List and supervised update workflow before deciding between Scout automations and Power Automate.
-- **Notes:** Preserve manual meeting notes; use ADO IDs for stable project matching; exclude tech checks, rehearsals, crew invites, holds, and setup blocks from recording sessions. Draft OneNote preview skill: [`skills/wip-onenote-update/`](../skills/wip-onenote-update/).
+- **What:** Replace the recurring OneNote WIP table with a Microsoft List synchronized one way from top-level Studios ADO projects while preserving manual meeting fields.
+- **Next step:** Finish the SharePoint upsert loop, cleanup/archive logic, Episode date enrichment, view filters, and end-to-end validation.
+- **Notes:** Match on ADO ID, never title. Automation owns source metadata only and must never overwrite Health, Roadblock, Decision Needed, Next Action, Action Owner, Action Due Date, or Meeting Notes. Inactive projects are archived, not deleted. Draft OneNote preview skill: [`skills/wip-onenote-update/`](../skills/wip-onenote-update/).
 
 ## On Hold
 
