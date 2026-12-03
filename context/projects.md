@@ -4,6 +4,12 @@
 
 ## Active
 
+### Fabric final-file delivery
+- **Latest update (2026-12-03):** Episode [249904](https://dev.azure.com/devrel/Studios/_workitems/edit/249904) has approved V2/r3 English captions attached and verified. An unsent delivery draft was saved with matching VTT/SRT/TTML captions and both final thumbnails; delivery child [252791](https://dev.azure.com/devrel/Studios/_workitems/edit/252791) is In review.
+- **Status:** awaiting delivery-email review and sending; Episode remains in Post Production
+- **Next step:** After separately authorized sending, verify the actual sent message, copy it into Episode discussion with real requesting-user and Sara mentions, then complete the Episode.
+- **Notes:** Full-track human approval recorded. The [Fabric delivery skill](../.github/skills/fabric-delivery/SKILL.md) now uses separate approval/attachment paragraphs and a labeled link block, omitting absent social-video links. This formatting applies only to this workspace's Fabric delivery workflow. Production files and detailed delivery evidence remain outside the repository.
+
 ### .NET Conf 2026 production call sheets
 - **Latest update (2026-11-06):** November 9 tech checks/keynote rehearsal sheet now uses automatic Word row banding. Insertion behavior verified in all five data tables; text, page layout, row positions, and maps preserved. Other existing sheets were not changed by this repair.
 - **Status:** four Word call sheets created and refined through 2026-11-05; ready for final production review

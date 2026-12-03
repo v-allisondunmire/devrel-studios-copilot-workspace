@@ -33,6 +33,27 @@ edited reference sheet.
 Event-specific contacts, schedules, and maps stay outside the skill. See the
 skill for required inputs, formatting commands, and validation steps.
 
+## Fabric Delivery
+
+The workspace-discoverable [Fabric delivery skill](../.github/skills/fabric-delivery/SKILL.md)
+covers Fabric Tech Talk Fridays and Fabric Executive Insights. It finds the
+approved Frame.io asset, requires caption verification against the actual media,
+attaches synchronized VTT/SRT/TTML to the ADO Episode, and saves an unsent
+delivery email in the requesting user's own mailbox, from their email address,
+with the caption and final thumbnail files attached.
+
+Try: **"The final file is approved for ADO [Episode ID]. Prepare the Fabric delivery."**
+Or: **"Use the Fabric delivery skill for ADO [Episode ID] - the final file is approved."**
+
+Each approved Episode gets one reusable General delivery-tracking child.
+Frame.io, transcription/audio review, directory, and user-mailbox access
+must be verified during execution; this skill is not a background automation.
+Email remains an unsent draft until separately authorized. After sending is
+verified, the workflow copies the sent email to the Episode discussion, tags
+the requesting user and Sara Finkelstein, and marks the Episode `Completed`.
+If the user sends the email themselves, they must report it sent to resume
+this step; there is no background mailbox monitoring. No video is published.
+
 ## How to Create a Single-File Skill
 
 Create a new `.md` file in this directory with:
