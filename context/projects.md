@@ -4,12 +4,6 @@
 
 ## Active
 
-### Fabric final-file delivery
-- **Latest update (2026-12-03):** Episode [249904](https://dev.azure.com/devrel/Studios/_workitems/edit/249904) has approved V2/r3 English captions attached and verified. An unsent delivery draft was saved with matching VTT/SRT/TTML captions and both final thumbnails; delivery child [252791](https://dev.azure.com/devrel/Studios/_workitems/edit/252791) is In review.
-- **Status:** awaiting delivery-email review and sending; Episode remains in Post Production
-- **Next step:** After separately authorized sending, verify the actual sent message, copy it into Episode discussion with real requesting-user and Sara mentions, then complete the Episode.
-- **Notes:** Full-track human approval recorded. The [Fabric delivery skill](../.github/skills/fabric-delivery/SKILL.md) now uses separate approval/attachment paragraphs and a labeled link block, omitting absent social-video links. This formatting applies only to this workspace's Fabric delivery workflow. Production files and detailed delivery evidence remain outside the repository.
-
 ### .NET Conf 2026 production call sheets
 - **Latest update (2026-11-06):** November 9 tech checks/keynote rehearsal sheet now uses automatic Word row banding. Insertion behavior verified in all five data tables; text, page layout, row positions, and maps preserved. Other existing sheets were not changed by this repair.
 - **Status:** four Word call sheets created and refined through 2026-11-05; ready for final production review
@@ -50,6 +44,11 @@
 ## On Hold
 
 ## Recently Completed
+
+### Fabric final-file delivery
+- **Latest update (2026-12-04):** Completed the Bosch [250832](https://dev.azure.com/devrel/Studios/_workitems/edit/250832) V1/r3 delivery and the RBC [249904](https://dev.azure.com/devrel/Studios/_workitems/edit/249904) V2/r3 delivery. Both Episodes and their delivery children, [252878](https://dev.azure.com/devrel/Studios/_workitems/edit/252878) and [252791](https://dev.azure.com/devrel/Studios/_workitems/edit/252791), are Completed.
+- **Result:** Full-track human approval and all three Episode caption attachments verified for each package. Actual sent emails and all five attachments per email (VTT/SRT/TTML and both thumbnails) verified; copied the sent email bodies into Episode discussion with real requesting-user and Sara mentions.
+- **Notes:** No publishing or unrelated production-task closure. The [Fabric delivery skill](../.github/skills/fabric-delivery/SKILL.md) retains the approved paragraph/link-block formatting for this workspace. Production files, mailbox identifiers, and detailed delivery evidence remain outside the repository.
 
 ### Reusable production call-sheet skill
 - **Latest update (2026-11-06):** Native table-style banding now adjusts after row insertions/deletions. Added a shading-only repair mode that preserves user layout; Word regression tests verify insertion, deletion, saving, and reopening.
