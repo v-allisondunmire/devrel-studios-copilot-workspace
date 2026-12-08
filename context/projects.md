@@ -5,11 +5,12 @@
 ## Active
 
 ### GitHub Copilot Day 2026 calendar and ADO reconciliation
+- **Latest update (2026-12-08):** Outlook account visibility needs review following account setup; some accounts were reported missing. No diagnostics or corrective changes have been performed, and the cause is unverified. Recipient additions and Teams links remain pending.
 - **Latest update (2026-12-07):** Reconciled and verified ten December 15 session holds against the revised ROS; removed the obsolete session hold. All nine existing session Episodes now have verified ROS live-session recording windows, without calendar call-time buffers.
 - **Status:** calendar content and ADO timing aligned; all session invitations remain unsent
 - **Due:** livestream December 15; resume account-access checks December 8
 - **What:** Keep the revised ROS, shared-calendar templates, recipient roles, and [Event 249804](https://dev.azure.com/devrel/Studios/_workitems/edit/249804) Episodes aligned.
-- **Next step:** Verify the shared mailbox's Outlook account configuration and Teams scheduling capability, then finish the requested required/optional recipients and add approved Teams links. Recipient additions have not been saved; do not send without separate approval.
+- **Next step:** Inspect Outlook account/profile configuration and resolve the account-visibility issue before verifying shared-mailbox Teams scheduling capability. Then finish the requested required/optional recipients and add approved Teams links. Recipient additions have not been saved; do not send without separate approval.
 - **Notes:** Hybrid GHCD107-H and remote GHCD107 remain separate holds; GHCD107-H is a calendar-only label with an Event link, not a separate Episode. Do not generate Teams links using a personal account. The available Teams account menu did not establish that mailbox permissions were lost; private recipient details and invitation bodies remain outside the repository.
 
 ### .NET Conf 2026 production call sheets
