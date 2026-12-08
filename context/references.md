@@ -17,4 +17,5 @@
 - Work IQ — Microsoft 365 integration, pulls context from Graph (Teams, email, calendar, docs)
 
 ## External
+- [Teams meeting features for shared mailboxes](https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/meetings/teams-meeting-with-shared-mailboxes) — official Outlook account-configuration, delegate authentication, Teams licensing, and shared-mailbox meeting limitations.
 - [GitHub Copilot instructions docs](https://docs.github.com/en/copilot/customizing-copilot/adding-repository-instructions-for-github-copilot) — how copilot-instructions.md works

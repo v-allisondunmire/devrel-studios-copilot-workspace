@@ -4,6 +4,14 @@
 
 ## Active
 
+### GitHub Copilot Day 2026 calendar and ADO reconciliation
+- **Latest update (2026-12-07):** Reconciled and verified ten December 15 session holds against the revised ROS; removed the obsolete session hold. All nine existing session Episodes now have verified ROS live-session recording windows, without calendar call-time buffers.
+- **Status:** calendar content and ADO timing aligned; all session invitations remain unsent
+- **Due:** livestream December 15; resume account-access checks December 8
+- **What:** Keep the revised ROS, shared-calendar templates, recipient roles, and [Event 249804](https://dev.azure.com/devrel/Studios/_workitems/edit/249804) Episodes aligned.
+- **Next step:** Verify the shared mailbox's Outlook account configuration and Teams scheduling capability, then finish the requested required/optional recipients and add approved Teams links. Recipient additions have not been saved; do not send without separate approval.
+- **Notes:** Hybrid GHCD107-H and remote GHCD107 remain separate holds; GHCD107-H is a calendar-only label with an Event link, not a separate Episode. Do not generate Teams links using a personal account. The available Teams account menu did not establish that mailbox permissions were lost; private recipient details and invitation bodies remain outside the repository.
+
 ### .NET Conf 2026 production call sheets
 - **Latest update (2026-11-06):** November 9 tech checks/keynote rehearsal sheet now uses automatic Word row banding. Insertion behavior verified in all five data tables; text, page layout, row positions, and maps preserved. Other existing sheets were not changed by this repair.
 - **Status:** four Word call sheets created and refined through 2026-11-05; ready for final production review
