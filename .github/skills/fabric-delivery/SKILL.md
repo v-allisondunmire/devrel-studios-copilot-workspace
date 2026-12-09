@@ -253,6 +253,7 @@ and label it as a fallback, not a saved Outlook draft.
 **Never send the email, publish the video, or update YouTube captions without
 a separate explicit instruction.** The configured post-send step below
 authorizes Episode completion only after verified sending and discussion posting.
+The post-send workflow also includes the verified Fabric Teams notice below.
 
 ## 8. Record and report draft readiness
 
@@ -268,10 +269,11 @@ authorizes Episode completion only after verified sending and discussion posting
   internal reasoning, approval history, or API verification details in tagged
   stakeholder notifications. Do not send notifications merely to report setup.
 
-## 9. After sending, post the email and complete the Episode
+## 9. After sending, post the email, notify Teams, and complete the Episode
 
 This step is authorized for both supported shows once the delivery email has
-actually been sent. It does not authorize sending a draft. If the user sends
+actually been sent, including the Teams delivery notice. It does not authorize
+sending a draft. If the user sends
 the draft themselves, resume when they report it sent; this workflow does not
 monitor the mailbox in the background.
 
@@ -298,15 +300,35 @@ monitor the mailbox in the background.
    Record the comment ID and sent-message ID in the delivery child. On retry,
    check these records and existing Episode discussion to avoid duplicate
    comments or notifications for the same sent message.
-4. Only after the discussion comment succeeds, re-read the Episode and verify
+4. Resolve the group chat named **Fabric Video Series (Tech Talk Fridays +
+   Fabric Executive Insights)** using the requesting user's authenticated
+   Teams capability. Verify the current chat topic and identity; do not guess
+   a chat ID, substitute a channel, or post to a similarly named chat. Ask if
+   multiple chats match. Post one concise delivery notice identifying the
+   Episode ID/title and confirming the delivery email was sent with captions
+   and thumbnail attachments. Include the Episode, approved final video, and
+   available final thumbnail links from the verified sent email. Honor any
+   user-approved narrower scope; do not add omitted assets or unrelated links.
+   Do not claim publication, reattach media, or tag people unless requested.
+5. Read back the saved Teams message and verify the intended chat, Episode,
+   links, and sent-delivery wording. Record the chat identity, message ID/link,
+   and sent-message ID in the delivery child. Before posting on retry, inspect
+   these records and existing chat messages for the same Episode/version and
+   sent email; reuse a verified notice rather than posting duplicates.
+   If chat access, posting, or read-back verification fails, report the exact
+   blocker and retain successful email/discussion work. Keep delivery tracking
+   incomplete and retry only the missing Teams step; never resend the email
+   merely to retry a notification.
+6. Only after the discussion comment and Teams notice succeed, re-read the Episode and verify
    its current state/revision and the supported `Completed` transition.
    Update `System.State` to **`Completed`** with a revision test and read back
    the persisted state. Do not reopen an already completed Episode, overwrite
    concurrent changes, bypass workflow rules, or manually close unrelated
    production children. If completion fails, retain the successful comment,
    report the exact partial outcome, and retry only the incomplete step.
-5. Record the verified post-send outcome in the delivery child. Report the
-   Episode link, discussion comment link/ID, and verified `Completed` state.
+7. Record the verified post-send outcome in the delivery child and mark it
+   `Completed` only after all post-send steps succeed. Report the Episode link,
+   discussion comment link/ID, Teams message link/ID, and verified `Completed` state.
    A completed delivery handoff does not assert the video has been published.
 
 ## Setup versus execution acceptance
@@ -318,4 +340,7 @@ requesting user's mailbox with the same three caption attachments and final
 thumbnail file(s) have each been verified. Report untested integrations and
 partial results honestly. Post-send closure is complete only after the actual
 sent email, Episode discussion copy with both mentions, and persisted Episode
-`Completed` state have also been verified.
+`Completed` state have also been verified, together with the saved Fabric Teams
+delivery notice and completed delivery child. A failed Teams notice does not
+reopen an already completed Episode; record and resolve the remaining delivery
+step without discarding completed history.

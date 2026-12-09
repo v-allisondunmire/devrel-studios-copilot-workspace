@@ -4,6 +4,10 @@
 
 ## Active
 
+### Veolia caption-only delivery
+- **Latest update (2026-12-09):** Approved V1 captions for [Episode 250833](https://dev.azure.com/devrel/Studios/_workitems/edit/250833) are verified in SRT, VTT, and TTML. The caption-only threaded reply draft remains unsent; [delivery child 252881](https://dev.azure.com/devrel/Studios/_workitems/edit/252881) is In review.
+- **Next step:** Await separate send authorization or confirmation of sending. Preserve the Episode's pre-existing Completed state; this narrowed handoff requires no thumbnail or asset links.
+
 ### GitHub Copilot Day 2026 calendar and ADO reconciliation
 - **Latest update (2026-12-08):** Outlook account visibility needs review following account setup; some accounts were reported missing. No diagnostics or corrective changes have been performed, and the cause is unverified. Recipient additions and Teams links remain pending.
 - **Latest update (2026-12-07):** Reconciled and verified ten December 15 session holds against the revised ROS; removed the obsolete session hold. All nine existing session Episodes now have verified ROS live-session recording windows, without calendar call-time buffers.
@@ -55,6 +59,8 @@
 ## Recently Completed
 
 ### Fabric final-file delivery
+- **Latest update (2026-12-09):** Completed Sitecore [250834](https://dev.azure.com/devrel/Studios/_workitems/edit/250834) V1/r1 delivery and [delivery child 253163](https://dev.azure.com/devrel/Studios/_workitems/edit/253163). Verified full-track human caption approval, three Episode caption attachments, the sent email with captions and final thumbnail, the Fabric Teams notice, and the Episode discussion copy with both required mentions.
+- **Workflow update:** The [Fabric delivery skill](../.github/skills/fabric-delivery/SKILL.md) now requires one verified, deduplicated Fabric Teams delivery notice after verified email sending for both supported shows. Sending still needs separate authorization; delivery completion does not assert publication.
 - **Latest update (2026-12-04):** Completed the Bosch [250832](https://dev.azure.com/devrel/Studios/_workitems/edit/250832) V1/r3 delivery and the RBC [249904](https://dev.azure.com/devrel/Studios/_workitems/edit/249904) V2/r3 delivery. Both Episodes and their delivery children, [252878](https://dev.azure.com/devrel/Studios/_workitems/edit/252878) and [252791](https://dev.azure.com/devrel/Studios/_workitems/edit/252791), are Completed.
 - **Result:** Full-track human approval and all three Episode caption attachments verified for each package. Actual sent emails and all five attachments per email (VTT/SRT/TTML and both thumbnails) verified; copied the sent email bodies into Episode discussion with real requesting-user and Sara mentions.
 - **Notes:** No publishing or unrelated production-task closure. The [Fabric delivery skill](../.github/skills/fabric-delivery/SKILL.md) retains the approved paragraph/link-block formatting for this workspace. Production files, mailbox identifiers, and detailed delivery evidence remain outside the repository.
