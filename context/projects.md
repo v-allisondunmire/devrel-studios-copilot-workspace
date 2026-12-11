@@ -4,6 +4,10 @@
 
 ## Active
 
+### GitHub Changelog Episodes 8-9 calendar holds
+- **Latest update (2026-12-11):** Sent and verified provisional DevRel Studios calendar holds for [Episode 253222](https://dev.azure.com/devrel/Studios/_workitems/edit/253222) on January 5, 2027, 9:30 AM-4:00 PM Pacific, and [Episode 253223](https://dev.azure.com/devrel/Studios/_workitems/edit/253223) on January 6, 9:30 AM-4:00 PM Pacific. Both Scheduling child tasks ([253224](https://dev.azure.com/devrel/Studios/_workitems/edit/253224), [253225](https://dev.azure.com/devrel/Studios/_workitems/edit/253225)) are In progress; hold notes were added to each Episode discussion.
+- **Next step:** Confirm presenters and recording times, then send individual episode invitations. The calendar entries remain provisional holds.
+
 ### Veolia caption-only delivery
 - **Latest update (2026-12-09):** Approved V1 captions for [Episode 250833](https://dev.azure.com/devrel/Studios/_workitems/edit/250833) are verified in SRT, VTT, and TTML. The caption-only threaded reply draft remains unsent; [delivery child 252881](https://dev.azure.com/devrel/Studios/_workitems/edit/252881) is In review.
 - **Next step:** Await separate send authorization or confirmation of sending. Preserve the Episode's pre-existing Completed state; this narrowed handoff requires no thumbnail or asset links.
