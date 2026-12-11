@@ -9,13 +9,13 @@
 - **Next step:** Await separate send authorization or confirmation of sending. Preserve the Episode's pre-existing Completed state; this narrowed handoff requires no thumbnail or asset links.
 
 ### GitHub Copilot Day 2026 calendar and ADO reconciliation
-- **Latest update (2026-12-08):** Outlook account visibility needs review following account setup; some accounts were reported missing. No diagnostics or corrective changes have been performed, and the cause is unverified. Recipient additions and Teams links remain pending.
-- **Latest update (2026-12-07):** Reconciled and verified ten December 15 session holds against the revised ROS; removed the obsolete session hold. All nine existing session Episodes now have verified ROS live-session recording windows, without calendar call-time buffers.
-- **Status:** calendar content and ADO timing aligned; all session invitations remain unsent
-- **Due:** livestream December 15; resume account-access checks December 8
+- **Latest update (2026-12-11):** Sent and verified the nine original session invitations; Episodes are Production and Scheduling children Completed. Added [GHCD110 Episode 253236](https://dev.azure.com/devrel/Studios/_workitems/edit/253236) with four automated children and its verified remote live-session invitation. The host invitation was sent manually by the user; do not resend.
+- **Tech checks:** Sent and verified the December 14 in-person drop-in block, 1-3 PM Pacific; GHCD107 remote Teams NDI check, December 14, 2-2:10 PM Pacific; and GHCD110 remote Teams NDI check, December 11, 11-11:30 AM Pacific. The GHCD110 check includes the live invitation's attendees and no hybrid category, as explicitly approved.
+- **Status:** requested invitations sent; background shared-calendar read/write restored after VS Code update/restart
+- **Due:** remaining tech checks December 14; livestream December 15
 - **What:** Keep the revised ROS, shared-calendar templates, recipient roles, and [Event 249804](https://dev.azure.com/devrel/Studios/_workitems/edit/249804) Episodes aligned.
-- **Next step:** Inspect Outlook account/profile configuration and resolve the account-visibility issue before verifying shared-mailbox Teams scheduling capability. Then finish the requested required/optional recipients and add approved Teams links. Recipient additions have not been saved; do not send without separate approval.
-- **Notes:** Hybrid GHCD107-H and remote GHCD107 remain separate holds; GHCD107-H is a calendar-only label with an Event link, not a separate Episode. Do not generate Teams links using a personal account. The available Teams account menu did not establish that mailbox permissions were lost; private recipient details and invitation bodies remain outside the repository.
+- **Next step:** Monitor responses and reconcile further ROS changes only when requested. PowerPoint distribution and external-document access checks are deferred; supporting documents can be emailed separately if needed.
+- **Notes:** GHCD107 is remote Teams NDI only; the obsolete hybrid hold was removed. Send invitations from the shared calendar; a separately authorized user-hosted standalone Teams meeting may supply the join link without creating a personal-calendar invitation. Keep Episode recording windows tied to the live session, not tech checks or call buffers. Private recipients, meeting credentials, and invitation bodies remain outside the repository.
 
 ### .NET Conf 2026 production call sheets
 - **Latest update (2026-11-06):** November 9 tech checks/keynote rehearsal sheet now uses automatic Word row banding. Insertion behavior verified in all five data tables; text, page layout, row positions, and maps preserved. Other existing sheets were not changed by this repair.
