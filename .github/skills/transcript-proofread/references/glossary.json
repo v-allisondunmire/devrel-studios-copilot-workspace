@@ -51,6 +51,12 @@
     { "canonical": "Azure Event Hubs", "variants": ["Azure event hubs", "Azure hubs", "Azure event hub"] },
     { "canonical": "Change Event Streaming", "variants": ["change event streamings"] },
     { "canonical": "CDC", "variants": ["C D C"] },
-    { "canonical": "CES", "variants": ["C E S"] }
+    { "canonical": "CES", "variants": ["C E S"] },
+    { "canonical": "Replit", "variants": [] },
+    { "canonical": "Rayfin", "variants": [] },
+    { "canonical": "Rayfin CLI", "variants": ["Raven CLI"] },
+    { "canonical": "Shabnam Watson", "variants": ["Sharman Watson", "Shannon Watson"] },
+    { "canonical": "OneLake catalog", "variants": ["one league catalog", "only catalog", "one leg catalog"] },
+    { "canonical": "Fabric governance", "variants": ["February governance"] }
   ]
 }

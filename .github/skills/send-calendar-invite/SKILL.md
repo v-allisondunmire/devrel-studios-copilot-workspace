@@ -159,6 +159,10 @@ Add `Custom.ExecutiveProducer` as an **optional attendee**. If the Executive Pro
 also the Technical Director, include that person only once as a required attendee in the
 Technical Director role.
 
+**GitHub Changelog exception (parent Show 246976):** Sara Finkelstein is a required
+attendee on invitations for this show, including when she is the Executive Producer.
+This show-specific rule overrides the default optional Executive Producer role.
+
 Deduplicate attendees by email address. When one person appears in both required and
 optional roles, required takes precedence. Show the user the required and optional
 attendee lines for review.

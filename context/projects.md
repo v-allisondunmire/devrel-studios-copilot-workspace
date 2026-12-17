@@ -62,6 +62,12 @@
 
 ## On Hold
 
+### Fabric provisional deliveries awaiting customer approval
+- **Latest update (2026-12-17):** Sent and verified provisional packages for Shabnam Watson [250838](https://dev.azure.com/devrel/Studios/_workitems/edit/250838) V2/r1 and Wolfgang Strasser [252179](https://dev.azure.com/devrel/Studios/_workitems/edit/252179) V3/r1 after full-track human caption review.
+- **Result:** Three synchronized caption formats attached and byte-verified on each Episode; sent emails verified with captions and final thumbnail. Actual sent email copies with both required mentions and provisional Fabric Teams notices posted and read back.
+- **Status:** Episodes remain Post Production; delivery children [253483](https://dev.azure.com/devrel/Studios/_workitems/edit/253483) and [253486](https://dev.azure.com/devrel/Studios/_workitems/edit/253486) remain Hold. No use or publication until customer final approval.
+- **Next step:** Verify customer final approval for the same delivered version before requested closure; changed media/captions require renewed QA. Do not resend existing emails or duplicate notifications. Private production files and detailed delivery evidence remain outside the repository.
+
 ## Recently Completed
 
 ### Fabric final-file delivery

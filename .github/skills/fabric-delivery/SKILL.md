@@ -9,7 +9,9 @@ description: >
   Episode, track the handoff in ADO, and save an unsent delivery email with
   caption and thumbnail attachments in the requesting user's own mailbox.
   After verified sending, post the email to the Episode discussion with user
-  and Sara Finkelstein mentions, then mark the Episode Completed.
+  and Sara Finkelstein mentions and notify the Fabric Teams chat. Complete
+  final deliveries; keep explicitly requested provisional handoffs on Hold
+  pending customer final approval.
 ---
 
 # Fabric Delivery
@@ -26,7 +28,8 @@ Or explicitly invoke the skill:
 
 > Use the Fabric delivery skill for ADO [Episode ID] - the final file is approved.
 
-The user must explicitly approve the final file before delivery execution.
+The user must explicitly approve the final file before delivery execution,
+except for the explicitly requested provisional handoff below.
 If the request is only to plan, explain, or configure the workflow, do not
 create Episode delivery items, upload captions, or draft a real email.
 
@@ -40,6 +43,29 @@ Supported shows and their persistent show-level checklists:
 Use organization `devrel`, project `Studios`. Verify current parentage rather
 than inferring membership from a title containing "Fabric". Ask before expanding
 to another show or fiscal-year parent.
+
+### Provisional delivery only when explicitly requested
+
+- Confirm the exact version the user wants packaged provisionally. Approval
+  for packaging or caption QA is not customer final approval. Do not infer a
+  provisional request merely because customer feedback is missing.
+- Keep every asset, caption/media-QA, attachment, mailbox, and sent-message
+  verification requirement. Sending still needs explicit authorization.
+- Use subject `Provisional delivery | ADO [Episode ID] | [Episode name]`.
+  Replace the template's approval sentence with `This is a provisional
+  delivery for [linked ADO Episode ID - Episode name].` Add a separate paragraph:
+  `These files are provisional. Please use them only if and when the customer
+  provides final approval. Do not use or publish these files before that
+  approval is received.` Do not retain contradictory claims of final approval.
+- After verified sending, copy the actual conditional email into Episode
+  discussion with both required mentions and post/read back the Fabric Teams
+  notice with the same restriction. Record customer approval as pending,
+  preserve the Episode's current state, and keep the delivery child on `Hold`;
+  skip automatic completion even when email and Teams posting succeed.
+- Resume only when customer final approval is verified and the user requests
+  closure. Confirm it covers the same asset/caption revision; changed media
+  requires renewed QA. Reuse existing sent-message, comment, and Teams records
+  rather than repeating successful notifications.
 
 ## 1. Resolve the Episode and delivery tracking
 
@@ -319,7 +345,10 @@ monitor the mailbox in the background.
    blocker and retain successful email/discussion work. Keep delivery tracking
    incomplete and retry only the missing Teams step; never resend the email
    merely to retry a notification.
-6. Only after the discussion comment and Teams notice succeed, re-read the Episode and verify
+6. For a provisional handoff with customer final approval pending, retain the
+   Episode state and delivery `Hold` as described above; do not perform the
+   completion transitions below. Otherwise, only after the discussion comment
+   and Teams notice succeed, re-read the Episode and verify
    its current state/revision and the supported `Completed` transition.
    Update `System.State` to **`Completed`** with a revision test and read back
    the persisted state. Do not reopen an already completed Episode, overwrite
@@ -344,3 +373,7 @@ sent email, Episode discussion copy with both mentions, and persisted Episode
 delivery notice and completed delivery child. A failed Teams notice does not
 reopen an already completed Episode; record and resolve the remaining delivery
 step without discarding completed history.
+An explicitly requested provisional handoff is verified when the same package,
+sent email, Episode discussion and Teams notice are verified with consistent
+conditional-use wording, while customer approval remains pending and delivery
+tracking stays on `Hold`; it is not final delivery completion.
